@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Ajouter un Lieu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("ressources/images/bg_lieu.jpg");
+            background-size: cover; background-position: center; min-height: 100vh; margin: 0;
+            display: flex; justify-content: center; align-items: center; font-family: 'Segoe UI', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            padding: 40px; border-radius: 20px; width: 450px; color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        h1 { font-family: 'Montserrat', sans-serif; text-align: center; letter-spacing: 2px; }
+        label { font-size: 0.8rem; text-transform: uppercase; opacity: 0.8; }
+        input, textarea { 
+            width: 100%; padding: 12px; margin: 8px 0 20px 0; border-radius: 8px; 
+            border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); 
+            color: white; box-sizing: border-box;
+        }
+        .btn-save { background: white; color: #C8102E; border: none; padding: 15px; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer; font-family: 'Montserrat', sans-serif; }
+        .footer-id { text-align: center; margin-top: 25px; font-size: 0.7rem; opacity: 0.6; }
+    </style>
+</h:head>
+<h:body>
+    <div class="glass-panel">
+        <h1>AJOUTER UN LIEU</h1>
+        <h:form>
+            <label>Nom du lieu</label><h:inputText value="#{lieuBean.nom}"/>
+            <label>Description</label><h:inputTextarea value="#{lieuBean.description}" rows="2"/>
+            <div style="display:flex; gap:15px;">
+                <div style="flex:1"><label>Lat</label><h:inputText value="#{lieuBean.latitude}"/></div>
+                <div style="flex:1"><label>Long</label><h:inputText value="#{lieuBean.longitude}"/></div>
+            </div>
+            <h:commandButton value="ENREGISTRER LE LIEU" action="#{lieuBean.enregistrer()}" styleClass="btn-save"/>
+        </h:form>
+        <div class="footer-id">22LL199</div>
+    </div>
+</h:body>
+</html>

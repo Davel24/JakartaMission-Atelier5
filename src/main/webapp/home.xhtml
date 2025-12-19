@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Menu Principal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("ressources/images/bg_home.jpg");
+            background-size: cover; background-position: center; height: 100vh; margin: 0;
+            display: flex; justify-content: center; align-items: center; font-family: 'Segoe UI', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 45px; border-radius: 30px; width: 400px; text-align: center; color: white;
+        }
+        h1 { font-family: 'Montserrat', sans-serif; letter-spacing: 4px; margin-bottom: 40px; }
+        .nav-btn {
+            display: block; width: 100%; padding: 18px; margin: 15px 0;
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; 
+            font-weight: bold; font-family: 'Montserrat', sans-serif; font-size: 0.9rem;
+            cursor: pointer; text-decoration: none; color: white; background: rgba(255,255,255,0.1);
+            transition: 0.4s; box-sizing: border-box;
+        }
+        .nav-btn:hover { background: white; color: #333; }
+        .footer-id { margin-top: 30px; font-size: 0.7rem; opacity: 0.5; }
+    </style>
+</h:head>
+<h:body>
+    <div class="glass-panel">
+        <h1>MENU PRINCIPAL</h1>
+        <h:form>
+            <h:button value="ajouter" outcome="lieu" styleClass="nav-btn"/>
+            <h:commandButton value="visiter" action="visiter" styleClass="nav-btn"/>
+            <h:commandButton value="à propos" action="#{navigationController.voirApropos()}" styleClass="nav-btn"/>
+        </h:form>
+        <div class="footer-id">22LL199</div>
+    </div>
+</h:body>
+</html>

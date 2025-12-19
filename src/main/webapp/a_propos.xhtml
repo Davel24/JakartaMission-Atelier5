@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>À Propos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("ressources/images/bg_apropos.jpg");
+            background-size: cover; background-position: center; height: 100vh; margin: 0;
+            display: flex; justify-content: center; align-items: center; font-family: 'Segoe UI', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            padding: 50px; border-radius: 20px; max-width: 500px; text-align: center; color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        h1 { font-family: 'Montserrat', sans-serif; color: #17a2b8; letter-spacing: 5px; }
+        p { line-height: 1.8; font-weight: 300; }
+        .footer-id { margin-top: 40px; font-size: 0.7rem; opacity: 0.4; }
+    </style>
+</h:head>
+<h:body>
+    <div class="glass-panel">
+        <h1>À PROPOS</h1>
+        <p>Projet réalisé dans le cadre du cours Jakarta EE 10. <br/>
+           Architecture basée sur JSF 3.0 et GlassFish 7.</p>
+        <h:link value="RETOUR AU MENU" outcome="home" style="color:white; border:1px solid white; padding:10px 20px; text-decoration:none; border-radius:5px; font-size:0.8rem;"/>
+        <div class="footer-id">22LL199</div>
+    </div>
+</h:body>
+</html>
