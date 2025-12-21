@@ -1,46 +1,111 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
 <h:head>
-    <title>Ajouter un Lieu</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;display=swap" rel="stylesheet"/>
+    <title>Gestion des lieux</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;display=swap" rel="stylesheet"/>
     <style>
         body {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("ressources/images/bg_lieu.jpg");
-            background-size: cover; background-position: center; min-height: 100vh; margin: 0;
-            display: flex; justify-content: center; align-items: center; font-family: 'Segoe UI', sans-serif;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("ressources/images/bg_lieu.jpg");
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; margin: 0; display: flex; justify-content: center; align-items: center;
+            font-family: 'Segoe UI', sans-serif; color: white;
         }
         .glass-panel {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            padding: 40px; border-radius: 20px; width: 450px; color: white;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px);
+            padding: 30px; border-radius: 20px; width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            margin: 20px;
         }
-        h1 { font-family: 'Montserrat', sans-serif; text-align: center; letter-spacing: 2px; }
-        label { font-size: 0.8rem; text-transform: uppercase; opacity: 0.8; }
+        h1 { font-family: 'Montserrat', sans-serif; text-align: center; font-size: 1.5rem; text-transform: uppercase; }
+        
+        /* Formulaire */
+        label { font-size: 0.7rem; text-transform: uppercase; opacity: 0.7; letter-spacing: 1px; }
         input, textarea { 
-            width: 100%; padding: 12px; margin: 8px 0 20px 0; border-radius: 8px; 
-            border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); 
+            width: 100%; padding: 10px; margin: 5px 0 15px 0; border-radius: 8px; 
+            border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); 
             color: white; box-sizing: border-box;
         }
-        .btn-save { background: white; color: #C8102E; border: none; padding: 15px; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer; font-family: 'Montserrat', sans-serif; }
-        .footer-id { text-align: center; margin-top: 25px; font-size: 0.7rem; opacity: 0.6; }
+        .btn-save { 
+            background: white; color: #C8102E; border: none; padding: 12px; 
+            width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer;
+            transition: 0.3s; font-family: 'Montserrat', sans-serif;
+        }
+        .btn-save:hover { background: #eee; transform: translateY(-2px); }
+
+        /* Liste des Lieux (Style Journal de Bord) */
+        .lieu-list { margin-top: 30px; max-height: 300px; overflow-y: auto; padding-right: 5px; }
+        .lieu-item { 
+            background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 12px;
+            margin-bottom: 10px; border-left: 4px solid #C8102E;
+        }
+        .lieu-item h3 { margin: 0; font-size: 1rem; color: #fff; }
+        .lieu-item p { margin: 5px 0; font-size: 0.8rem; opacity: 0.8; line-height: 1.3; }
+        
+        .actions { display: flex; gap: 10px; margin-top: 10px; }
+        .link-edit { color: #51ff00; text-decoration: none; font-size: 0.75rem; font-weight: bold; }
+        .link-delete { color: #ff4d4d; text-decoration: none; font-size: 0.75rem; font-weight: bold; }
+        
+        .footer-id { text-align: center; margin-top: 20px; font-size: 0.7rem; opacity: 0.5; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; }
     </style>
 </h:head>
 <h:body>
     <div class="glass-panel">
-        <h1>AJOUTER UN LIEU</h1>
-        <h:form>
-            <label>Nom du lieu</label><h:inputText value="#{lieuBean.nom}"/>
-            <label>Description</label><h:inputTextarea value="#{lieuBean.description}" rows="2"/>
+        <h:panelGroup id="titrePage">
+            <h1>#{lieuBean.lieuSelectionne.id == 0 ? 'Ajouter une Destination' : 'Modifier la Destination'}</h1>
+        </h:panelGroup>
+
+        <h:form id="formLieu">
+            <label>Nom du lieu</label>
+            <h:inputText value="#{lieuBean.nom}"/>
+            
+            <label>Description</label>
+            <h:inputTextarea value="#{lieuBean.description}" rows="2"/>
+            
             <div style="display:flex; gap:15px;">
-                <div style="flex:1"><label>Lat</label><h:inputText value="#{lieuBean.latitude}"/></div>
-                <div style="flex:1"><label>Long</label><h:inputText value="#{lieuBean.longitude}"/></div>
+                <div style="flex:1"><label>Latitude</label><h:inputText value="#{lieuBean.latitude}"/></div>
+                <div style="flex:1"><label>Longitude</label><h:inputText value="#{lieuBean.longitude}"/></div>
             </div>
-            <h:commandButton value="ENREGISTRER LE LIEU" action="#{lieuBean.enregistrer()}" styleClass="btn-save"/>
+            
+            <h:commandButton value="#{lieuBean.lieuSelectionne.id == 0 ? 'Ajouter le Lieu' : 'Mettre à jour'}" 
+                             action="#{lieuBean.enregistrer()}" 
+                             styleClass="btn-save">
+                <f:ajax execute="@form" render="@all" />
+            </h:commandButton>
         </h:form>
-        <div class="footer-id">22LL199</div>
+
+        <div class="lieu-list">
+            <h:form id="listForm">
+                <h:panelGroup rendered="#{empty lieuBean.lieux}">
+                    <p style="text-align:center; font-size:0.8rem; opacity:0.5;">Aucun lieu enregistré.</p>
+                </h:panelGroup>
+                
+                <ui:repeat value="#{lieuBean.lieux}" var="item">
+                    <div class="lieu-item">
+                        <h3>#{item.nom}</h3>
+                        <p>#{item.description}</p>
+                        <div style="font-size: 0.7rem; color: #aaa;">Coord: #{item.latitude}, #{item.longitude}</div>
+                        
+                        <div class="actions">
+                            <h:commandLink value="MODIFIER" action="#{lieuBean.preparerModification(item)}" styleClass="link-edit">
+                                <f:ajax render="formLieu titrePage" />
+                            </h:commandLink>
+                            
+                            <h:commandLink value="SUPPRIMER" action="#{lieuBean.supprimer(item.id)}" 
+                                           onclick="return confirm('Archiver définitivement ce lieu ?')"
+                                           styleClass="link-delete">
+                                <f:ajax render="@all" />
+                            </h:commandLink>
+                        </div>
+                    </div>
+                </ui:repeat>
+            </h:form>
+        </div>
+
+        <div class="footer-id">MATRICULE : 22LL199 </div>
     </div>
 </h:body>
 </html>
