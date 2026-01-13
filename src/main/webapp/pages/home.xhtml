@@ -7,7 +7,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;display=swap" rel="stylesheet"/>
     <style>
         body {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("ressources/images/bg_home.jpg");
+            /* Correction du "/" ici */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                              url("#{request.contextPath}/ressources/images/bg_home.jpg");
             background-size: cover; background-position: center; height: 100vh; margin: 0;
             display: flex; justify-content: center; align-items: center; font-family: 'Segoe UI', sans-serif;
         }
@@ -16,28 +18,39 @@
             backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             padding: 45px; border-radius: 30px; width: 400px; text-align: center; color: white;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
         }
-        h1 { font-family: 'Montserrat', sans-serif; letter-spacing: 4px; margin-bottom: 40px; }
+        h1 { font-family: 'Montserrat', sans-serif; letter-spacing: 4px; margin-bottom: 20px; }
+        
+        /* Petit texte pour l'utilisateur connecté */
+        .user-welcome { margin-bottom: 30px; font-size: 0.9rem; opacity: 0.8; font-style: italic; }
+
         .nav-btn {
             display: block; width: 100%; padding: 18px; margin: 15px 0;
             border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; 
-            font-weight: bold; font-family: 'Montserrat', sans-serif; font-size: 0.9rem;
+            font-weight: bold; font-family: 'Montserrat', sans-serif; font-size: 0.8rem;
             cursor: pointer; text-decoration: none; color: white; background: rgba(255,255,255,0.1);
-            transition: 0.4s; box-sizing: border-box;
+            transition: 0.4s; box-sizing: border-box; text-transform: uppercase;
         }
-        .nav-btn:hover { background: white; color: #333; }
+        .nav-btn:hover { background: white; color: #333; transform: scale(1.02); }
         .footer-id { margin-top: 30px; font-size: 0.7rem; opacity: 0.5; }
     </style>
 </h:head>
 <h:body>
     <div class="glass-panel">
         <h1>MENU PRINCIPAL</h1>
+        
+        <div class="user-welcome">Explorateur : #{utilisateurBean.email}</div>
+
         <h:form>
-            <h:button value="ajouter" outcome="lieu" styleClass="nav-btn"/>
+            <h:button value="ajouter une destination" outcome="lieu" styleClass="nav-btn"/>
+            
             <h:commandButton value="visiter" action="visiter" styleClass="nav-btn"/>
-            <h:commandButton value="à propos" action="#{navigationController.voirApropos()}" styleClass="nav-btn"/>
+            
+            <h:commandButton value="Se déconnecter" action="index?faces-redirect=true" styleClass="nav-btn"/>
         </h:form>
-        <div class="footer-id">22LL199</div>
+        
+        <div class="footer-id">ID: 22LL199</div>
     </div>
 </h:body>
 </html>

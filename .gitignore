@@ -1,4 +1,2 @@
-/target/
-/build/
-/nbproject/private/
-*.class
+target/
+nbproject/private/

@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Inscription - Jakarta Mission</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                              url("#{request.contextPath}/ressources/images/bg_index.jpg");
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .error-msg {
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card p-4">
+                    <h2 class="text-center mb-4 text-dark">Créer un compte</h2>
+                    
+                    <h:form id="registerForm">
+                        <h:messages globalOnly="true" layout="list" 
+                                    styleClass="alert #{facesContext.maximumSeverity.ordinal == 0 ? 'alert-success' : 'alert-danger'} list-unstyled text-center" />
+
+                        <div class="mb-3">
+                            <h:outputLabel for="username" value="Nom d'utilisateur" styleClass="form-label text-secondary" />
+                            <h:inputText id="username" value="#{utilisateurBean.username}" 
+                                         styleClass="form-control" required="true" 
+                                         requiredMessage="Le nom est obligatoire">
+                                <f:validateLength minimum="3" maximum="50"/>
+                            </h:inputText>
+                            <h:message for="username" styleClass="text-danger error-msg" />
+                        </div>
+
+                        <div class="mb-3">
+                            <h:outputLabel for="email" value="Email" styleClass="form-label text-secondary" />
+                            <h:inputText id="email" value="#{utilisateurBean.email}" 
+                                         styleClass="form-control" required="true" 
+                                         requiredMessage="L'email est requis" />
+                            <h:message for="email" styleClass="text-danger error-msg" />
+                        </div>
+
+                        <div class="mb-3">
+                            <h:outputLabel for="password" value="Mot de passe" styleClass="form-label text-secondary" />
+                            <h:inputSecret id="password" value="#{utilisateurBean.password}" 
+                                           styleClass="form-control" required="true" />
+                            <h:message for="password" styleClass="text-danger error-msg" />
+                        </div>
+
+                        <div class="mb-3">
+                            <h:outputLabel for="confirmPassword" value="Confirmer le mot de passe" styleClass="form-label text-secondary" />
+                            <h:inputSecret id="confirmPassword" value="#{utilisateurBean.confirmPassword}" 
+                                           styleClass="form-control" required="true" />
+                            <h:message for="confirmPassword" styleClass="text-danger error-msg" />
+                        </div>
+
+                        <div class="mb-3">
+                            <h:outputLabel for="description" value="Description" styleClass="form-label text-secondary" />
+                            <h:inputTextarea id="description" value="#{utilisateurBean.description}" 
+                                             styleClass="form-control" rows="2" />
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <h:commandButton value="S'inscrire" 
+                                             action="#{utilisateurBean.ajouterUtilisateur}" 
+                                             styleClass="btn btn-primary shadow-sm" />
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <h:link value="Retour à l'accueil" outcome="index" styleClass="text-decoration-none small" />
+                        </div>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</h:body>
+</html>
