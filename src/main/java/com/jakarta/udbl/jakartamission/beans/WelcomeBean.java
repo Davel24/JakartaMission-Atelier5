@@ -1,52 +1,88 @@
 package com.jakarta.udbl.jakartamission.beans;
 
-import jakarta.enterprise.context.RequestScoped;
+import com.jakarta.udbl.jakartamission.entities.Utilisateur;
+import com.jakarta.udbl.jakartamission.business.UtilisateurEntrepriseBean;
+import com.jakarta.udbl.jakartamission.business.SessionManager;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import java.io.Serializable;
+import org.mindrot.jbcrypt.BCrypt;
 
-@RequestScoped
-@Named
-public class WelcomeBean {
-    private String nom;
-    private String message;
-    
-    // Nouveaux champs pour les calculs de l'image
-    private double montantUSD;
-    private double resultatIDR;
-    
-    private double montantIDR;
-    private double resultatUSD;
+@Named(value = "welcomeBean")
+@SessionScoped
+public class WelcomeBean implements Serializable {
 
-    // Taux de conversion
-    private final double TAUX = 15500.0; // À ajuster selon le souhait du prof
+    private String email;
+    private String password;
+    private String confirmePassword; // Pour la validation
+    private String nouveauPassword;  // Pour la modification
+    private Utilisateur utilisateurConnecte;
 
-    // --- Méthodes d'action ---
+    @Inject
+    private UtilisateurEntrepriseBean utilisateurEntrepriseBean;
     
-    public void convertirEnIDR() {
-        this.resultatIDR = this.montantUSD * TAUX;
+    @Inject
+    private SessionManager sessionManager;
+
+    public String sAuthentifier() {
+        Utilisateur user = utilisateurEntrepriseBean.authentifier(email, password);
+        if (user != null) {
+            this.utilisateurConnecte = user;
+            sessionManager.createSession("user", user.getEmail());
+            return "home?faces-redirect=true";
+        } else {
+            FacesContext.getCurrentInstance().addMessage(null, 
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Identifiants incorrects", null));
+            return null;
+        }
     }
 
-    public void convertirEnUSD() {
-        this.resultatUSD = this.montantIDR / TAUX;
+    public String modifierProfil() {
+        // 1. Vérification si les champs sont vides
+        if (nouveauPassword == null || nouveauPassword.isEmpty() || confirmePassword == null || confirmePassword.isEmpty()) {
+            FacesContext.getCurrentInstance().addMessage(null, 
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Veuillez remplir tous les champs de mot de passe", null));
+            return null;
+        }
+
+        // 2. Vérification de la correspondance
+        if (!nouveauPassword.equals(confirmePassword)) {
+            FacesContext.getCurrentInstance().addMessage(null, 
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Les mots de passe ne correspondent pas", null));
+            return null;
+        }
+
+        // 3. Succès : Hachage et mise à jour
+        String hash = BCrypt.hashpw(nouveauPassword, BCrypt.gensalt());
+        utilisateurConnecte.setPassword(hash);
+        utilisateurEntrepriseBean.modifierUtilisateur(utilisateurConnecte);
+        
+        FacesContext.getCurrentInstance().addMessage(null, 
+            new FacesMessage(FacesMessage.SEVERITY_INFO, "Mot de passe mis à jour avec succès !", null));
+        
+        // Nettoyage des champs
+        this.nouveauPassword = "";
+        this.confirmePassword = "";
+        return null;
     }
 
-    public void afficher() {
-        this.message = "Bienvenue en Indonésie " + this.nom;
+    public String deconnecter() {
+        sessionManager.invalidateSession();
+        return "/index?faces-redirect=true";
     }
 
-    // --- Getters et Setters ---
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
-
-    public String getMessage() { return message; }
-    public void setMessage(String message) { this.message = message; }
-
-    public double getMontantUSD() { return montantUSD; }
-    public void setMontantUSD(double montantUSD) { this.montantUSD = montantUSD; }
-
-    public double getResultatIDR() { return resultatIDR; }
-
-    public double getMontantIDR() { return montantIDR; }
-    public void setMontantIDR(double montantIDR) { this.montantIDR = montantIDR; }
-
-    public double getResultatUSD() { return resultatUSD; }
+    // Getters et Setters complets
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+    public String getConfirmePassword() { return confirmePassword; }
+    public void setConfirmePassword(String confirmePassword) { this.confirmePassword = confirmePassword; }
+    public String getNouveauPassword() { return nouveauPassword; }
+    public void setNouveauPassword(String nouveauPassword) { this.nouveauPassword = nouveauPassword; }
+    public Utilisateur getUtilisateurConnecte() { return utilisateurConnecte; }
+    public void setUtilisateurConnecte(Utilisateur u) { this.utilisateurConnecte = u; }
 }
